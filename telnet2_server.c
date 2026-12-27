@@ -54,10 +54,12 @@ char **menu_1_svc(char **argp, struct svc_req *rqstp) {
     exit(1);
   }
 
-  size_t total = 0, n;
+  size_t total = 0;
+  size_t n;
 
-  while (total < sizeof(buffer) - 1 &&
-         (n = fread(buffer + total, 1, sizeof(buffer) - 1 - total, fp)) > 0) {
+  while ((n = fread(buffer + total, 1, sizeof(buffer) - 1 - total, fp)) > 0) {
+    if (total > sizeof(buffer) - 1)
+      break;
     total += n;
   }
 
